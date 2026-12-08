@@ -187,6 +187,17 @@
     .method-page > div { max-width: 68ch; }
     .method-page section { margin-top: 21px; }
     .method-page li { margin-bottom: 4px; }
+    .guarantee-intro { max-width: 65ch; }
+    #evidence-view .guarantee-cases { max-width: none; margin-top: 23px; }
+    .guarantee-cases article { padding-block: 20px 25px; border-top: 1px solid var(--line); }
+    .guarantee-cases article h2 { margin: 6px 0 14px; }
+    .guarantee-origin { margin-bottom: 14px; padding-inline-start: 11px; border-inline-start: 2px solid var(--line); }
+    .guarantee-cases dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 12px 24px; margin: 0; }
+    .guarantee-cases dt { font-weight: 670; }
+    .guarantee-cases dd { margin: 3px 0 0; color: var(--muted); }
+    .guarantee-sources { display: flex; flex-wrap: wrap; gap: 3px 16px; margin-top: 12px; padding: 0; list-style: none; }
+    .guarantee-sources a { display: inline-block; padding-block: 6px; color: var(--forest-ink); font-size: .9rem; }
+    #evidence-view .detail-nav [aria-current="page"] { font-weight: 730; }
     .changes-filters { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; max-width: 470px; margin: 9px 0; }
     .timeline-intro, .timeline-body { max-width: 1060px; }
     .timeline-intro { padding-block: var(--section-space) clamp(20px, 3vw, 32px); }
@@ -591,7 +602,7 @@
       <header class="wrap archive-intro">
         <h1 tabindex="-1">Archivo UAM</h1>
         <p>Peticiones estudiantiles, reuniones y documentos del paro de 2026.</p>
-        <nav class="detail-nav" aria-label="Recorridos de las mesas"><a href="#desconfianza">Desconfianza estudiantil</a><a href="#responsabilidades">Trabajo y responsabilidades</a></nav>
+        <nav class="detail-nav" aria-label="Recorridos de las mesas"><a href="#desconfianza">Desconfianza estudiantil</a><a href="#garantias">Garantías y participación</a><a href="#responsabilidades">Trabajo y responsabilidades</a></nav>
         <details class="archive-coverage">
           <summary>Cobertura del archivo</summary>
           <p id="home-count" class="meta" hidden></p>
@@ -1557,6 +1568,169 @@ const meetingEvidence = [
 
 ARCHIVE.records.find(record => record.id === 'mesa-30').video = MESA_30_VIDEO;
 
+const IZT_WRITTEN_REPLY = 'https://www.izt.uam.mx/uami/paro_estudiantil_2026/respuesta/respuesta_pliego_petitorio.pdf';
+const COLLEGE_TRACKING = 'https://boletines.uam.mx/uam-plantea-ruta-de-atencion-a-demandas-estudiantiles-numero897/';
+const SIXTH_AGREEMENTS = 'https://www.izt.uam.mx/uami/paro_estudiantil_2026/acuerdos/acuerdos_mesa_06.pdf';
+const IZT_OCTOBER_PETITION = 'https://www.izt.uam.mx/uami/paro_estudiantil_2026/pliego_petitorio_estudiantil_261028.pdf';
+const IZT_NOVEMBER_REQUEST = 'https://www.izt.uam.mx/uami/paro_estudiantil_2026/261116_documento_movimiento_estudiantil_a_autoridades.pdf';
+const IZT_NOVEMBER_REPLY = 'https://www.izt.uam.mx/uami/paro_estudiantil_2026/documentos261117/SI.2344.2026-acuse_t.pdf';
+const SECOND_MEETING_VIDEO = 'https://www.youtube.com/watch?v=9VrBtTro92g';
+
+const guaranteeCases = [
+  {
+    context: 'Pliego original · 28 de octubre · Sección III',
+    title: 'Una negociación pública con representación equitativa',
+    origin: 'Desde el pliego original.',
+    request: 'El movimiento exige una mesa institucional con representación equitativa del alumnado, actas públicas y transmisión abierta. Pide la participación de Rectoría y Secretaría General como garantes y contempla mediación de la Defensoría si ambas partes la consideran útil.',
+    response: 'La Secretaría de Unidad reitera por escrito el inicio de las mesas el 23 de noviembre y propone la logística para transmitirlas por los medios oficiales.',
+    outcome: 'El modelo de negociación pública precede a la primera mesa. La transmisión está documentada en las grabaciones; el acceso a las actas y la formalización se siguen por separado.',
+    sources: [
+      { label: 'Pliego original · Sección III, páginas 18 y 19', url: `${IZT_OCTOBER_PETITION}#page=18` },
+      { label: 'Oficio de instalación · 16 de noviembre', url: IZT_NOVEMBER_REPLY }
+    ]
+  },
+  {
+    context: 'Oficios · 5 y 16 de noviembre',
+    title: 'De una garantía general a cartas firmadas por división',
+    origin: 'La protección aparece el 28 de octubre; el 5 de noviembre se especifica quién debe firmar.',
+    request: 'Antes de instalar la mesa, el movimiento pide cartas de no represalias de coordinaciones, jefaturas, secretarías académicas y direcciones de las tres divisiones. Reitera la respuesta de Rectoría General y la transmisión por canales oficiales.',
+    response: 'La Secretaría de Unidad informa que adjunta cartas firmadas por las tres divisiones y expone cómo habilitará la transmisión. El oficio está fechado el 16 y tiene acuse del 17.',
+    outcome: 'Aquí cambia la forma de la garantía. Una condición general del pliego se convierte en cartas atribuibles a autoridades concretas antes de la primera mesa.',
+    sources: [
+      { label: 'Pliego original · No represalias, página 18', url: `${IZT_OCTOBER_PETITION}#page=18` },
+      { label: 'Oficio estudiantil · 5 de noviembre', url: IZT_NOVEMBER_REQUEST },
+      { label: 'Respuesta con cartas por división', url: IZT_NOVEMBER_REPLY }
+    ]
+  },
+  {
+    context: 'Segunda mesa · 26 de noviembre · Procedimiento transversal',
+    title: 'Semáforo, revisión por la asamblea y consecuencias',
+    origin: 'Desarrollo estudiantil durante las mesas, sobre las garantías escritas y verificables del pliego.',
+    request: 'La comitiva presenta un mecanismo para clasificar lo negociado, registrar ambas posturas y someter las propuestas de acuerdo a la Asamblea General Estudiantil. Pide evidencia, responsables, plazos, firmas y una vía ante incumplimientos.',
+    outcome: 'Propuesta leída por el movimiento. Define categorías y propone que el seguimiento cierre cuando se acredite el cumplimiento. En caso de incumplimiento acreditado, plantea solicitar medidas a la instancia competente, incluida la eventual remoción.',
+    sources: [
+      { label: 'Lectura del mecanismo · 20:22', url: meetingVideoAt(SECOND_MEETING_VIDEO, '20:22') },
+      { label: 'Verificación y Asamblea · 25:46', url: meetingVideoAt(SECOND_MEETING_VIDEO, '25:46') },
+      { label: 'Consecuencias ante incumplimiento · 28:19', url: meetingVideoAt(SECOND_MEETING_VIDEO, '28:19') }
+    ]
+  },
+  {
+    context: 'Tercera mesa · 30 de noviembre · 1.1',
+    title: 'Biblioteca: participar en la verificación',
+    origin: 'El pliego pedía dictámenes y seguimiento. La solicitud de participar en este informe se registra en la mesa.',
+    request: 'La comitiva manifiesta que no confía suficientemente en la evaluación de las autoridades. Pide otra constancia, un recorrido con su propia representación e intervenir en la elaboración del informe.',
+    response: 'La autoridad mantiene la autoría técnica del Departamento de Materiales de Azcapotzalco. Ofrece un recorrido con el movimiento y plantea incorporar al documento las observaciones que surjan durante la visita.',
+    outcome: 'Compromiso leído. Se fijó la entrega simultánea a las dos comitivas y la lectura pública para el 9 de diciembre, y el recorrido con el movimiento para el 10. La participación acordada es en la verificación.',
+    sources: [
+      { label: 'Desconfianza · 1:53:25', url: mesa30Video('1:53:25') },
+      { label: 'Petición de participar en el informe · 7:13:43', url: mesa30Video('7:13:43') },
+      { label: 'Respuesta · 7:15:14', url: mesa30Video('7:15:14') },
+      { label: 'Compromiso leído · 7:54:13', url: mesa30Video('7:54:13') }
+    ]
+  },
+  {
+    context: 'Tercera mesa · 30 de noviembre · 1.1',
+    title: 'Renuncias si la biblioteca no presta el servicio',
+    origin: 'Petición específica formulada el 30 de noviembre. La propuesta general del 26 ya contemplaba solicitar remociones ante ciertos incumplimientos.',
+    request: 'La comitiva pide que las responsables queden identificadas por nombre y soliciten su renuncia si la biblioteca no ofrece los servicios desde el primer día de clases.',
+    response: 'Secretaría General rechaza fijar nombres en esa redacción y remite a los procedimientos laborales y universitarios. Propone un mecanismo adicional para revisar responsabilidades, atender el incumplimiento e informar al alumnado.',
+    outcome: 'Compromiso leído. Se asignó la garantía del servicio a la titular de Secretaría de Unidad por cargo y se incorporó un mecanismo extraordinario de rendición de cuentas. La renuncia quedó como petición estudiantil.',
+    sources: [
+      { label: 'Petición de renuncias · 5:54:44', url: mesa30Video('5:54:44') },
+      { label: 'Respuesta institucional · 7:24:18', url: mesa30Video('7:24:18') },
+      { label: 'Redacción final · 8:17:21', url: mesa30Video('8:17:21') }
+    ]
+  },
+  {
+    context: 'Cuarta mesa · 2 de diciembre · 1.3',
+    title: 'CELEX y COSIB: seguir el dinero y revisar las reglas',
+    origin: 'El pliego ya pedía publicación trimestral. En la mesa se discuten el micrositio, el primer resumen de gasto y la vía para revisar los instructivos.',
+    request: 'El alumnado vincula la confianza con la posibilidad de rastrear ingresos, contrataciones y destino del gasto. Pide información que permita verificarlo y discutir el funcionamiento de los servicios.',
+    response: 'Se discute un micrositio y un resumen de recursos ejercidos. Las autoridades ofrecen promover comisiones para revisar los instructivos ante el Consejo Académico y explican los límites del desglose contable disponible.',
+    outcome: 'Propuesta y compromisos de trámite. El micrositio permitiría contrastar información y la revisión de reglas sigue la vía del Consejo. Queda por verificar la composición y las facultades estudiantiles en esas comisiones.',
+    sources: [
+      { label: 'Trazabilidad y confianza · 2:48:46', url: meetingVideoAt(decemberMeetings[0].video, '2:48:46') },
+      { label: 'Lectura del resumen de gasto · 3:54:28', url: meetingVideoAt(decemberMeetings[0].video, '3:54:28') },
+      { label: 'Boletín de la UAM', url: decemberMeetings[0].bulletin },
+      { label: 'Página de transparencia de CELEX', url: 'https://www.celex.izt.uam.mx/paginaweb/transparencia/' }
+    ]
+  },
+  {
+    context: 'Pliego y respuesta escrita · Iztapalapa · 3.7 y 3.8',
+    title: 'Mantenimiento: pedir vigilancia con representación estudiantil',
+    origin: 'El 28 de octubre ya se exigían informes, representación y observación. La respuesta define la comisión, sus integrantes y el plazo.',
+    request: 'El pliego pide informes periódicos, cronogramas, reuniones con representantes estudiantiles y observación en recorridos autorizados. También exige acuerdos escritos que sobrevivan a los cambios de autoridades.',
+    response: 'La Secretaría de Unidad ofrece formar una comisión de mantenimiento con Recursos Materiales, Servicios Generales, Protección Civil y una persona del alumnado por división académica.',
+    outcome: 'Compromiso escrito. El plazo indicado es de 20 días hábiles tras el regreso a actividades normales. El encargo es de seguimiento y verificación.',
+    sources: [
+      { label: 'Pliego original · numerales 3.7 y 3.8, página 14', url: `${IZT_OCTOBER_PETITION}#page=14` },
+      { label: 'Respuesta de la Unidad · numerales 3.7 y 3.8', url: IZT_WRITTEN_REPLY }
+    ]
+  },
+  {
+    context: 'Colegio Académico · 4 de diciembre · Sesión 593',
+    title: 'Una comisión con alumnado para pedir informes',
+    origin: 'El Colegio recomendó comisiones el 21 de noviembre y aprobó la comisión general el 4 de diciembre.',
+    response: 'El Colegio Académico aprueba una comisión general de seguimiento con personal académico, administrativo y alumnado de las cinco unidades. El Colegio había recomendado incorporar alumnado prioritariamente como asesor en las comisiones de los consejos de unidad.',
+    outcome: 'Integración aprobada según el boletín de la UAM. La comisión general puede solicitar informes, emitir dictámenes parciales y formular recomendaciones. El tablero público, los comités de usuarios y el canal de quejas con folio son propuestas de Rectoría General.',
+    sources: [
+      { label: 'Comisiones por unidad · Recomendación del Colegio', url: 'https://boletines.uam.mx/comunicado-propuestas-orientadas-a-fortalecer-los-espacios-de-dialogo-numero35/' },
+      { label: 'Comisión general aprobada · Boletín UAM', url: COLLEGE_TRACKING }
+    ]
+  },
+  {
+    context: 'Quinta mesa · 5 de diciembre',
+    title: 'No represalias: pedir una respuesta verificable ante la circulación de imágenes',
+    origin: 'La garantía estaba en el pliego y en las cartas previas. En la quinta mesa se exige que se aplique a una situación concreta.',
+    request: 'La comitiva cuestiona qué queda de la confianza que se había construido. Pregunta quién obtuvo o difundió las imágenes, qué se hará con ellas y cómo se vigila el cumplimiento de la carta de no represalias.',
+    response: 'La representación institucional dice que desconoce el origen, se compromete a recabar información y reitera que las imágenes no se usarán para represalias.',
+    outcome: 'Respuesta y compromiso verbal. La grabación documenta el compromiso de recabar información. El resultado de esa indagación queda por verificar.',
+    sources: [
+      { label: 'Cuestionamiento de la confianza · 43:20', url: meetingVideoAt(decemberMeetings[1].video, '43:20') },
+      { label: 'Respuesta · 44:11', url: meetingVideoAt(decemberMeetings[1].video, '44:11') }
+    ]
+  },
+  {
+    context: 'Quinta mesa · 5 de diciembre · Publicidad y firmas',
+    title: 'De los acuerdos de mesa a su publicación institucional',
+    origin: 'La publicación en el Semanario está en el pliego del 28 de octubre, se reitera el 5 de noviembre y vuelve al cierre de la quinta mesa.',
+    request: 'El alumnado pide difundir los acuerdos en el Semanario y recabar firmas de Rectoría General y Secretaría General en los compromisos que les corresponden, entre ellos asuntos de la biblioteca.',
+    response: 'La autoridad invoca la distribución de atribuciones entre la Unidad y las instancias generales para definir quién puede suscribir cada compromiso.',
+    outcome: 'La quinta mesa produjo acuerdos firmados que la Unidad publicó en su micrositio. La solicitud de publicación en el Semanario y las firmas de las autoridades generales tienen su propio seguimiento.',
+    sources: [
+      { label: 'Pliego original · Formalización, página 19', url: `${IZT_OCTOBER_PETITION}#page=19` },
+      { label: 'Reiteración del 5 de noviembre', url: `${IZT_NOVEMBER_REQUEST}#page=2` },
+      { label: 'Respuesta sobre atribuciones · 4:46:42', url: meetingVideoAt(decemberMeetings[1].video, '4:46:42') },
+      { label: 'Acuerdos publicados por la Unidad', url: DECEMBER_AGREEMENTS }
+    ]
+  },
+  {
+    context: 'Sexta mesa · 7 de diciembre · 2.13 y 2.14',
+    title: 'Accesibilidad: pasar de observar a definir prioridades',
+    origin: 'La accesibilidad y la revisión de las reglas estaban en el pliego. La respuesta propuso una persona por división; el acuerdo firmado elevó esa representación a dos.',
+    request: 'El alumnado pide eliminar barreras físicas, regular el uso de las instalaciones deportivas y establecer criterios de gratuidad, reservas y acceso equitativo.',
+    response: 'El acuerdo incorpora dos estudiantes por división a UAMI-Inclusiva y prevé una comisión del Consejo para revisar el instructivo de COSIB. El grupo de trabajo coordinado por UAMI-Inclusiva deberá definir y priorizar los ajustes de accesibilidad.',
+    outcome: 'Acuerdo firmado. El documento fija hasta 15 días hábiles tras el regreso presencial para incorporar al alumnado a UAMI-Inclusiva. En otro punto se acordó publicar el inventario deportivo y tomar en cuenta la lista estudiantil.',
+    sources: [
+      { label: 'Respuesta escrita · numeral 2.14', url: IZT_WRITTEN_REPLY },
+      { label: 'Inventario · acuerdo 2.13', url: `${SIXTH_AGREEMENTS}#page=1` },
+      { label: 'Representación y prioridades · acuerdo 2.14', url: `${SIXTH_AGREEMENTS}#page=3` }
+    ]
+  },
+  {
+    context: 'Pliego original y respuesta escrita · 4.2b y 4.2c',
+    title: 'Otra petición de renuncia y una sesión abierta',
+    origin: 'Ambos numerales constan en la página 16 del pliego fechado el 28 de octubre.',
+    request: 'El pliego pide la renuncia inmediata de la titular de la División de CSH. En su defecto, solicita una sesión abierta del Consejo Académico con representación estudiantil para tramitar su remoción.',
+    response: 'La Unidad afirma que el punto no forma parte de las demandas que considera originarias del paro. Explica la vía de medidas de protección y propone llevar al Consejo la revisión de requisitos para ocupar cargos.',
+    outcome: 'Petición escrita anterior a las mesas. La discrepancia registrada en la respuesta se refiere al origen de la protesta. El texto figura en el pliego del 28 de octubre.',
+    sources: [
+      { label: 'Pliego original · numerales 4.2b y 4.2c, página 16', url: `${IZT_OCTOBER_PETITION}#page=16` },
+      { label: 'Respuesta escrita · numerales 4.2b y 4.2c', url: IZT_WRITTEN_REPLY }
+    ]
+  }
+];
+
     const petitionInventory = [{"unit":"Azcapotzalco","label":"Pliego de Azcapotzalco del 2 de noviembre","url":"https://www.azc.uam.mx/CasaAbiertaAlDialogo/PP_UAMAZC_2NOV.pdf","entries":[{"code":"1.1","page":2,"title":"Garantías frente a sanciones y represalias por participar en el paro","topic":"No represalias"},{"code":"1.2","page":2,"title":"Protección de becas y derechos académicos durante el paro","topic":"No represalias"},{"code":"1.3","page":2,"title":"Retiro de procedimientos ligados a la participación estudiantil","topic":"No represalias"},{"code":"1.4","page":2,"title":"Invalidación de evaluaciones realizadas durante el paro","topic":"No represalias"},{"code":"1.5","page":2,"title":"Exención de sanciones por préstamos de materiales durante el paro","topic":"No represalias"},{"code":"1.6","page":2,"title":"Comisión de vigilancia del acoso posterior al paro","topic":"No represalias"},{"code":"1.7","page":2,"title":"Facultad de incorporar nuevas demandas de las asambleas","topic":"Organización estudiantil"},{"code":"2.1","page":3,"title":"Contratación y regularización de plazas docentes para cubrir los grupos","topic":"Docencia"},{"code":"2.2","page":3,"title":"Formación docente en pedagogía y trato respetuoso con evaluación","topic":"Docencia"},{"code":"2.3","page":3,"title":"Participación estudiantil en los cambios de planes de estudio","topic":"Docencia"},{"code":"2.4","page":3,"title":"Censo docente público y revisión trimestral de las contrataciones","topic":"Transparencia"},{"code":"2.5","page":3,"title":"Instancia para prevenir nepotismo y conflictos de interés","topic":"Transparencia"},{"code":"2.6","page":3,"title":"Horarios coordinados y publicación anticipada de docentes asignados","topic":"Docencia"},{"code":"2.7","page":4,"title":"Personal técnico de planta para talleres y laboratorios","topic":"Laboratorios"},{"code":"2.A.1","page":4,"title":"Apertura de grupos de UEA obligatorias según listas de espera","topic":"Docencia"},{"code":"2.A.2","page":4,"title":"Estadísticas de admisión y desglose de ingresos por selección e inscripción","topic":"Transparencia"},{"code":"2.A.3","page":4,"title":"Informes de apertura de UEA y respeto al cupo máximo de las aulas","topic":"Docencia"},{"code":"2.A.4","page":4,"title":"Rendición de cuentas de movilidad y agilización de equivalencias","topic":"Movilidad"},{"code":"3.1","page":5,"title":"Equiparar los estándares de calidad y nutrición de la cafetería","topic":"Alimentación"},{"code":"3.2","page":5,"title":"Auditoría de la cafetería y supervisión de su abasto","topic":"Alimentación"},{"code":"3.3","page":5,"title":"Más raciones de cafetería y horarios ampliados","topic":"Alimentación"},{"code":"3.4","page":5,"title":"Sustituir platos y utensilios desechables","topic":"Alimentación"},{"code":"4.1","page":5,"title":"Baños funcionales y abasto de insumos de limpieza e higiene","topic":"Sanitarios"},{"code":"4.2","page":5,"title":"Diagnóstico y reparación urgente de espacios de enseñanza","topic":"Infraestructura"},{"code":"4.3","page":6,"title":"Solución a fallas de sistemas críticos de la unidad","topic":"Infraestructura"},{"code":"4.4","page":6,"title":"Atención médica oportuna y abasto de medicamentos","topic":"Salud"},{"code":"4.5","page":6,"title":"Mantener elevadores y terminar el elevador del edificio L","topic":"Infraestructura"},{"code":"4.6","page":6,"title":"Ampliar el horario de la puerta 6 y mejorar el sendero seguro","topic":"Movilidad"},{"code":"4.7","page":6,"title":"Apertura y mantenimiento de instalaciones deportivas","topic":"Deporte"},{"code":"4.8","page":6,"title":"Mayor cobertura y mejor conexión de la red wifi","topic":"Conectividad"},{"code":"4.9","page":6,"title":"Acceso equitativo a servicios para el turno vespertino","topic":"Servicios"},{"code":"4.10","page":7,"title":"Renovación de mobiliario, restiradores y proyectores","topic":"Infraestructura"},{"code":"4.11","page":7,"title":"Revisión de contactos e instalaciones eléctricas","topic":"Infraestructura"},{"code":"4.12","page":7,"title":"Servicios de papelería e impresión y tarifas más bajas en corte láser","topic":"Servicios"},{"code":"4.12.1","page":7,"title":"Simplificar las solicitudes de impresión y corte láser","topic":"Servicios"},{"code":"4.13","page":7,"title":"Gestión de rutas y vehículos de RTP","topic":"Movilidad"},{"code":"4.14","page":7,"title":"Licencias de software y capacitación gratuita en herramientas digitales","topic":"Docencia"},{"code":"5.1","page":8,"title":"Transparencia de la obra del edificio A y revisión de responsabilidades","topic":"Transparencia"},{"code":"5.2","page":8,"title":"Rendición de cuentas de la unidad y sus divisiones","topic":"Transparencia"},{"code":"5.3","page":8,"title":"Desglose de ingresos y egresos por división y jefatura","topic":"Transparencia"},{"code":"5.4","page":8,"title":"Publicación de cuentas de educación continua y enseñanza de idiomas","topic":"Transparencia"},{"code":"5.5","page":8,"title":"Gestionar una ampliación del presupuesto federal","topic":"Presupuesto"},{"code":"5.6","page":8,"title":"Transparencia en las Comisiones Dictaminadoras","topic":"Transparencia"},{"code":"5.7","page":8,"title":"Actualizar y difundir los convenios de servicio social y prácticas profesionales","topic":"Servicio social"},{"code":"5.8","page":9,"title":"Fiscalizar el gasto universitario y suprimir beneficios extraordinarios del funcionariado","topic":"Transparencia","universityWide":true},{"code":"6.1","page":9,"title":"Atención permanente a la salud mental y contratación de profesionales","topic":"Salud"},{"code":"6.2","page":9,"title":"Cursos prácticos y periódicos de primeros auxilios","topic":"Salud"},{"code":"6.3","page":9,"title":"Investigar y sancionar abusos de autoridad en la unidad","topic":"Derechos universitarios"},{"code":"6.3.1","page":9,"title":"Presencia local de la Defensoría y efecto vinculante de sus recomendaciones","topic":"Derechos universitarios"},{"code":"6.4","page":9,"title":"Mediación y otras alternativas restaurativas antes de expulsiones","topic":"Derechos universitarios"},{"code":"6.5","page":10,"title":"Investigar denuncias sobre violencia e irregularidades en áreas operativas","topic":"Derechos universitarios"},{"code":"6.5.1","page":10,"title":"Revisar sanciones con fallas de procedimiento y restituir derechos escolares","topic":"Derechos universitarios"},{"code":"6.6","page":10,"title":"Espacio de coordinación institucional para atender casos particulares","topic":"Derechos universitarios"},{"code":"7.A.1","page":10,"title":"Más horarios de idiomas e inscripción desde el primer trimestre","topic":"Docencia"},{"code":"7.B.1.a","page":10,"title":"Elección de la titularidad de UGEDIS con participación universitaria","topic":"Violencia de género"},{"code":"7.B.1.b","page":11,"title":"Homologar protocolos de atención a la violencia de género en las cinco unidades","topic":"Violencia de género","universityWide":true},{"code":"7.B.2","page":11,"title":"Área jurídica para acompañar denuncias ante UGEDIS","topic":"Violencia de género"},{"code":"7.C.1","page":11,"title":"Agilizar titulaciones, constancias y certificaciones","topic":"Servicios escolares"},{"code":"7.C.2","page":11,"title":"Acreditar la validez digital de la constancia de vacaciones","topic":"Servicios escolares"},{"code":"7.C.2.a","page":11,"title":"Actualizar el fundamento normativo de la constancia vacacional","topic":"Servicios escolares"},{"code":"7.C.2.b","page":11,"title":"Corregir el QR y mantener disponible la constancia durante vacaciones","topic":"Servicios escolares"},{"code":"8.1","page":11,"title":"Proteger murales e intervenciones culturales de la comunidad","topic":"Organización estudiantil"},{"code":"8.2","page":11,"title":"Reconocer la libre organización y dar seguimiento a acuerdos de asamblea","topic":"Organización estudiantil"},{"code":"8.3","page":11,"title":"Espacios y equipo para actividades culturales y asambleas","topic":"Organización estudiantil"},{"code":"8.4","page":12,"title":"Reuniones periódicas de seguimiento con representación estudiantil","topic":"Organización estudiantil"},{"code":"8.5","page":12,"title":"Ratificar ante notario los acuerdos definitivos del diálogo","topic":"Organización estudiantil"},{"code":"8.6","page":12,"title":"Respuesta formal y firmada al pliego","topic":"Organización estudiantil"},{"code":"A1.1","page":12,"title":"Horarios continuos y más materias teóricas martes y jueves para CBI","topic":"Docencia"},{"code":"A1.2","page":12,"title":"Diagnóstico de rezago y recuperación de cursos intertrimestrales en CBI","topic":"Docencia"},{"code":"A1.3","page":12,"title":"Licencias profesionales y acceso remoto a software para CBI","topic":"Docencia"},{"code":"A1.4","page":13,"title":"Presupuesto para prácticas de campo en CBI","topic":"Prácticas de campo"},{"code":"A2.1","page":13,"title":"Evaluar clases virtuales los viernes para CSH","topic":"Docencia"},{"code":"A2.2","page":13,"title":"Formalizar el turno vespertino de CSH","topic":"Docencia"},{"code":"A2.3","page":13,"title":"Ampliar la oferta de UEA y flexibilizar la trayectoria en casos especiales de CSH","topic":"Docencia"},{"code":"A2.4","page":13,"title":"Procesos y plazos claros para proyectos terminales de CSH","topic":"Docencia"},{"code":"A2.5","page":13,"title":"Presupuesto para prácticas de campo en CSH","topic":"Prácticas de campo"},{"code":"A3.1","page":14,"title":"Salones adecuados para CyAD y horarios, aulas y docentes fijos para Diseño Sustentable","topic":"Docencia","program":"Diseño Sustentable"},{"code":"A3.2","page":14,"title":"Cumplimiento y distinción entre carta temática y temario de CyAD","topic":"Docencia"},{"code":"A3.3","page":14,"title":"Mesas de corte y casilleros para materiales en el edificio L","topic":"Infraestructura"},{"code":"A3.4","page":14,"title":"Reactivar el programa de transporte estudiantil PROPAE","topic":"Movilidad"}]},
 {"unit":"Cuajimalpa","label":"Pliego de Cuajimalpa del 18 de noviembre","url":"https://www.cua.uam.mx/dialogo-2026/PLIEGO-PETITORIO-UAM-CUAJIMALPA-18-11-2026.pdf","entries":[{"code":"1.1","section":"Uso de presupuesto y recursos","title":"Construir el gimnasio y publicar el diagnóstico y calendario de mantenimiento deportivo","page":4,"topic":"Deporte","related":"cua-gimnasio"},{"code":"1.2","section":"Uso de presupuesto y recursos","title":"Aumentar el presupuesto de cafetería, asegurar las raciones y publicar sus costos","page":4,"topic":"Alimentación","related":"cua-cafeteria"},{"code":"1.3","section":"Uso de presupuesto y recursos","title":"Restaurar laboratorios y talleres y renovar equipo, materiales y licencias","page":4,"topic":"Laboratorios","related":"cua-laboratorios-talleres"},{"code":"1.4","section":"Uso de presupuesto y recursos","title":"Dar mantenimiento a las instalaciones y dar seguimiento a los reportes, incluidos los de elevadores","page":4,"topic":"Infraestructura","related":"cua-infraestructura"},{"code":"1.5","section":"Uso de presupuesto y recursos","title":"Ampliar el acervo, publicar actas e informes de biblioteca y ampliar su horario","page":5,"topic":"Biblioteca","related":"cua-biblioteca"},{"code":"1.6","section":"Uso de presupuesto y recursos","title":"Reducir el costo de los cursos de idiomas y ampliar su oferta, horarios y profesorado","page":5,"topic":"Docencia","related":"cua-idiomas"},{"code":"1.7","section":"Uso de presupuesto y recursos","title":"Dar participación estudiantil en las decisiones de recursos y revisar su representación y voto","page":5,"topic":"Presupuesto","related":"cua-participacion-presupuesto"},{"code":"1.8","section":"Uso de presupuesto y recursos","title":"Informar trimestralmente el gasto y aclarar el futuro de las torres y las zonas deportivas","page":5,"topic":"Transparencia","related":"cua-rendicion-cuentas"},{"code":"1.9","section":"Uso de presupuesto y recursos","title":"Publicar expedientes de vehículos, inventario y remuneraciones y determinar responsabilidades","page":6,"topic":"Transparencia","related":"cua-vehiculos-remuneraciones"},{"code":"2.1","section":"Materiales, insumos y espacios","title":"Ampliar el equipo audiovisual de las divisiones según las necesidades de cada carrera","page":6,"topic":"Laboratorios","related":"cua-audiovisual"},{"code":"2.2","section":"Materiales, insumos y espacios","title":"Garantizar préstamo equitativo de equipo con guías públicas para alumnado y profesorado","page":6,"topic":"Servicios","related":"cua-prestamo"},{"code":"2.3","section":"Materiales, insumos y espacios","title":"Permitir el uso de laboratorios y talleres libres en horario escolar con registro y verificación del equipo","page":6,"topic":"Laboratorios","related":"cua-acceso-laboratorios"},{"code":"2.4","section":"Materiales, insumos y espacios","title":"Asegurar insumos suficientes y seguros para prácticas y sustituir el equipo dañado","page":7,"topic":"Laboratorios"},{"code":"2.5","section":"Materiales, insumos y espacios","title":"Asignar recursos para cultura, deporte, transporte e insumos de prácticas","page":7,"topic":"Presupuesto"},{"code":"2.6","section":"Materiales, insumos y espacios","title":"Inventariar, revisar periódicamente y reponer el equipo deportivo, de taller y de laboratorio","page":7,"topic":"Laboratorios"},{"code":"2.7","section":"Materiales, insumos y espacios","title":"Agilizar y difundir las reservas de aulas y otros espacios de trabajo estudiantil","page":7,"topic":"Servicios"},{"code":"2.8","section":"Materiales, insumos y espacios","title":"Publicar dónde está el equipo de laboratorio inventariado y explicar por qué no se presta","page":7,"topic":"Transparencia"},{"code":"3.1","section":"Servicios escolares, trato y atención de violencias","title":"Garantizar un trato respetuoso en las consultas y los trámites escolares","page":8,"topic":"Servicios escolares","related":"cua-trato"},{"code":"3.2","section":"Servicios escolares, trato y atención de violencias","title":"Establecer mecanismos claros de atención y seguimiento de casos de maltrato en trámites","page":8,"topic":"Servicios escolares"},{"code":"3.3.a","section":"Servicios escolares, trato y atención de violencias","title":"Dar prioridad en el presupuesto a la movilidad obligatoria","page":8,"topic":"Movilidad","related":"cua-movilidad-estudiantil"},{"code":"3.3.b","section":"Servicios escolares, trato y atención de violencias","title":"Aumentar las plazas de movilidad y negociar más convenios","page":8,"topic":"Movilidad","related":"cua-movilidad-estudiantil"},{"code":"3.3.c","section":"Servicios escolares, trato y atención de violencias","title":"Ampliar las becas de movilidad y publicar criterios y fechas de las convocatorias","page":8,"topic":"Movilidad","related":"cua-movilidad-estudiantil"},{"code":"3.3.d","section":"Servicios escolares, trato y atención de violencias","title":"Publicar solicitudes, plazas y becas de movilidad por periodo","page":8,"topic":"Movilidad","related":"cua-movilidad-estudiantil"},{"code":"3.3.e","section":"Servicios escolares, trato y atención de violencias","title":"Considerar un trimestre adicional de cobertura para las becas de movilidad","page":8,"topic":"Movilidad","related":"cua-movilidad-estudiantil"},{"code":"3.3.f","section":"Servicios escolares, trato y atención de violencias","title":"Pagar las becas antes de la salida, en vez de reembolsar gastos después","page":8,"topic":"Movilidad","related":"cua-movilidad-estudiantil"},{"code":"3.4","section":"Servicios escolares, trato y atención de violencias","title":"Esclarecer señalamientos de violencia, acoso o abuso del personal y proteger al alumnado","page":9,"topic":"Violencia de género"},{"code":"3.5","section":"Servicios escolares, trato y atención de violencias","title":"Capacitar obligatoriamente al personal en género, inclusión y no revictimización","page":9,"topic":"Violencia de género"},{"code":"3.6","section":"Servicios escolares, trato y atención de violencias","title":"Ampliar la planta docente, dar continuidad a contrataciones y permitir recursos del alumnado","page":9,"topic":"Docencia"},{"code":"3.6 bis","section":"Servicios escolares, trato y atención de violencias","title":"Atender el maltrato docente mediante un canal confidencial y con seguimiento","page":9,"topic":"Docencia"},{"code":"3.7","section":"Servicios escolares, trato y atención de violencias","title":"Aumentar grupos y horarios y asignar aulas según el cupo antes de clases","page":10,"topic":"Docencia"},{"code":"3.8","section":"Servicios escolares, trato y atención de violencias","title":"Capacitar a la unidad de atención en violencias y atención en crisis","page":10,"topic":"Violencia de género"},{"code":"3.9","section":"Servicios escolares, trato y atención de violencias","title":"Asegurar seguimiento imparcial de casos y resoluciones fundamentadas","page":10,"topic":"Violencia de género"},{"code":"3.10","section":"Servicios escolares, trato y atención de violencias","title":"Garantizar trato digno a quienes denuncian violencia o discriminación de género","page":10,"topic":"Violencia de género"},{"code":"3.11","section":"Servicios escolares, trato y atención de violencias","title":"Proteger la identidad y datos personales de las personas denunciantes","page":10,"topic":"Violencia de género"},{"code":"3.12","section":"Servicios escolares, trato y atención de violencias","title":"Fijar medidas cautelares durante procedimientos formales por violencia de género","page":10,"topic":"Violencia de género"},{"code":"3.13","section":"Servicios escolares, trato y atención de violencias","title":"Establecer atención para hechos fuera de la unidad y casos de violencia digital","page":10,"topic":"Violencia de género"},{"code":"3.14","section":"Servicios escolares, trato y atención de violencias","title":"Investigar la difusión de imágenes íntimas sin consentimiento y atender a las personas afectadas","page":10,"topic":"Violencia de género"},{"code":"3.15","section":"Servicios escolares, trato y atención de violencias","title":"Ampliar el Cuajibus hacia Tacubaya y añadir una parada en la estación Santa Fe","page":11,"topic":"Movilidad"},{"code":"3.16","section":"Servicios escolares, trato y atención de violencias","title":"Establecer vagonetas entre la unidad, El Yaqui y Cafeteros","page":11,"topic":"Movilidad"},{"code":"3.17","section":"Servicios escolares, trato y atención de violencias","title":"Gestionar el reconocimiento del calendario UAM para descuentos de transporte federal","page":11,"topic":"Movilidad"},{"code":"4.1","section":"Salud e higiene","title":"Mantener los baños abastecidos con insumos básicos","page":12,"topic":"Sanitarios","related":"cua-sanitarios"},{"code":"4.2","section":"Salud e higiene","title":"Garantizar limpieza continua de baños durante todo el horario escolar","page":12,"topic":"Sanitarios","related":"cua-sanitarios"},{"code":"4.3","section":"Salud e higiene","title":"Asegurar enfermería durante toda la jornada y cobertura de traslados de emergencia","page":12,"topic":"Salud","related":"cua-enfermeria"},{"code":"4.4","section":"Salud e higiene","title":"Colocar botiquines completos y visibles en los espacios del plantel","page":12,"topic":"Salud"},{"code":"4.5","section":"Salud e higiene","title":"Supervisar la higiene alimentaria y publicar resultados de revisiones sanitarias","page":13,"topic":"Alimentación"},{"code":"4.6","section":"Salud e higiene","title":"Extender el horario del comedor para cubrir las jornadas largas","page":13,"topic":"Alimentación"},{"code":"4.7","section":"Salud e higiene","title":"Programar y comunicar el control periódico de plagas","page":13,"topic":"Salud"},{"code":"4.8","section":"Salud e higiene","title":"Mejorar ventilación e iluminación y corregir el olor a drenaje entre pisos","page":13,"topic":"Infraestructura"},{"code":"4.9","section":"Salud e higiene","title":"Ampliar la atención psicológica y psiquiátrica y reducir el tiempo de espera","page":13,"topic":"Salud"},{"code":"4.10","section":"Salud e higiene","title":"Dar seguimiento médico a la entrega y administración de medicamentos","page":14,"topic":"Salud"},{"code":"4.11","section":"Salud e higiene","title":"Crear un área que emita justificantes médicos para el alumnado","page":14,"topic":"Salud"},{"code":"5.1","section":"Seguridad, protección civil y mantenimiento","title":"Difundir protocolos de emergencia, señalizar rutas y programar simulacros","page":14,"topic":"Protección civil","related":"cua-emergencias"},{"code":"5.2","section":"Seguridad, protección civil y mantenimiento","title":"Dar información verificable sobre el programa interno de protección civil","page":14,"topic":"Protección civil"},{"code":"5.3","section":"Seguridad, protección civil y mantenimiento","title":"Publicar diagnósticos estructurales actualizados y calendarios de inspección","page":14,"topic":"Protección civil"},{"code":"5.4","section":"Seguridad, protección civil y mantenimiento","title":"Establecer un protocolo de emergencia que preserve la autonomía universitaria","page":15,"topic":"Protección civil"},{"code":"5.5","section":"Seguridad, protección civil y mantenimiento","title":"Verificar la seguridad de instalaciones y prácticas en laboratorios y talleres","page":15,"topic":"Laboratorios"},{"code":"5.6","section":"Seguridad, protección civil y mantenimiento","title":"Gestionar seguridad vial e iluminación en accesos y alrededores","page":15,"topic":"Movilidad"},{"code":"5.7","section":"Seguridad, protección civil y mantenimiento","title":"Incluir observación estudiantil en el seguimiento de seguridad y mantenimiento","page":15,"topic":"Infraestructura","related":"cua-vigilancia-mantenimiento"},{"section":"6.1","program":"Ciencias de la Comunicación","code":"Materiales de laboratorio","title":"Equipo e insumos para Publicidad y Stop Motion","page":16,"topic":"Ciencias de la Comunicación","related":"cua-stop-motion"},{"section":"6.1","program":"Ciencias de la Comunicación","code":"Equipo de grabación","title":"Ampliar y renovar las cámaras y accesorios de préstamo","page":16,"topic":"Laboratorios"},{"section":"6.1","program":"Ciencias de la Comunicación","code":"Software","title":"Actualizar y unificar el software de los laboratorios","page":16,"topic":"Laboratorios"},{"section":"6.1","program":"Diseño","code":"Restiradores","title":"Recuperar aulas con restiradores de acceso libre","page":17,"topic":"Infraestructura","related":"cua-diseno-restiradores"},{"section":"6.2","program":"Ingeniería Biológica","code":"Licencias","title":"Restituir plataformas y adquirir una licencia de ilustración científica","page":21,"topic":"Docencia","related":"cua-ingenieria-biologica-licencias"},{"section":"6.2","program":"Ingeniería en Computación","code":"Optativas","title":"Ampliar la oferta de optativas y anunciarla antes del trimestre","page":23,"topic":"Docencia","related":"cua-computacion-optativas"},{"section":"6.3","program":"Administración","code":"Programas","title":"Vincular teoría y práctica y adquirir software para Administración financiera","page":27,"topic":"Docencia"},{"section":"6.3","program":"Administración","code":"Plan de estudios","title":"Actualizar las UEA con participación del alumnado","page":27,"topic":"Docencia"},{"section":"6.3","program":"Administración","code":"Talleres","title":"Volver a impartir talleres entre semana en horarios accesibles","page":27,"topic":"Docencia"},{"section":"6.3","program":"Estudios Socioterritoriales","code":"Prácticas de campo","title":"Organizar más prácticas de campo para la carrera","page":30,"topic":"Prácticas de campo"},{"section":"6.3","program":"Estudios Socioterritoriales","code":"Salidas culturales","title":"Facilitar la solicitud de transporte para salidas culturales","page":30,"topic":"Movilidad"},{"section":"6.3","program":"Estudios Socioterritoriales","code":"Equipo de campo","title":"Proveer material de prácticas con cargo al presupuesto institucional","page":31,"topic":"Prácticas de campo"},{"code":"7.1","section":"Flora y fauna","title":"Rehabilitar el jardín de abejas con responsables y fecha de reapertura","page":34,"topic":"Espacios verdes","related":"cua-abejas"},{"code":"7.2","section":"Flora y fauna","title":"Acordar un plan participativo para plantar y mantener flora nativa","page":34,"topic":"Espacios verdes","related":"cua-flora"},{"code":"7.3","section":"Flora y fauna","title":"Informar periódicamente sobre la rehabilitación de las áreas verdes","page":34,"topic":"Espacios verdes"},{"code":"8.1","section":"Información","title":"Difundir información accesible sobre servicios, emergencias y vías de queja","page":34,"topic":"Servicios","related":"cua-informacion"}]},
 {"unit":"Iztapalapa","label":"Pliego estudiantil de Iztapalapa","url":"https://www.izt.uam.mx/uami/paro_estudiantil_2026/pliego_petitorio_estudiantil_261028.pdf","entries":[{"code":"1.1.a","title":"Publicar el expediente de adjudicación de la obra de la biblioteca","page":4,"topic":"Biblioteca","related":"biblioteca"},{"code":"1.1.b","title":"Publicar el contrato de obra y sus modificaciones","page":4,"topic":"Biblioteca","related":"biblioteca"},{"code":"1.1.c","title":"Entregar el dictamen estructural y el proyecto ejecutivo","page":4,"topic":"Biblioteca","related":"biblioteca"},{"code":"1.1.d","title":"Transparentar presupuesto, estimaciones pagadas y avance financiero de la biblioteca","page":4,"topic":"Biblioteca","related":"biblioteca"},{"code":"1.1.e","title":"Publicar un calendario de reapertura con metas e indicadores","page":4,"topic":"Biblioteca","related":"biblioteca"},{"code":"1.1.f","title":"Explicar oficialmente las razones de la suspensión de la biblioteca","page":4,"topic":"Biblioteca","related":"biblioteca"},{"code":"1.2","title":"Aumentar el presupuesto de UNIGÉNERO y publicar informes de actividades y recursos","page":4,"topic":"Violencia de género","related":"izt-unigenero"},{"code":"1.3","title":"Publicar cada trimestre cuentas, cuotas y gastos de CELEX y COSIB","page":5,"topic":"Transparencia","related":"izt-celex-cosib"},{"code":"1.4","title":"Auditar y reasignar recursos de beneficios extraordinarios de cargos administrativos","page":5,"topic":"Presupuesto","related":"izt-beneficios","universityWide":true},{"code":"1.5.a","title":"Entregar la cédula de conclusiones de auditoría","page":6,"topic":"Transparencia","related":"izt-auditoria"},{"code":"1.5.b","title":"Publicar la verificación del cumplimiento presupuestal","page":6,"topic":"Transparencia","related":"izt-auditoria"},{"code":"1.5.c","title":"Entregar el dictamen de evaluación del gasto","page":6,"topic":"Transparencia","related":"izt-auditoria"},{"code":"1.5.d","title":"Publicar el informe final de las auditorías","page":6,"topic":"Transparencia","related":"izt-auditoria"},{"code":"1.5.e","title":"Identificar equipo auditor, pruebas y observaciones en el informe","page":6,"topic":"Transparencia","related":"izt-auditoria"},{"code":"1.5.f","title":"Entregar informes anuales del presupuesto de egresos de la gestión anterior","page":6,"topic":"Transparencia","related":"izt-auditoria"},{"code":"1.5.g","title":"Entregar el dictamen de auditoría externa si hubo observaciones internas","page":6,"topic":"Transparencia","related":"izt-auditoria"},{"code":"1.5.h","title":"Publicar estados financieros dictaminados y recomendaciones del Patronato","page":6,"topic":"Transparencia","related":"izt-auditoria"},{"code":"1.6","title":"Solicitar intervención de la ASF si los documentos siguen pendientes al 31 de diciembre","page":6,"topic":"Transparencia"},{"code":"2.1","title":"Abasto de agua e insumos y reparación de lavabos, puertas y cerraduras","page":7,"topic":"Sanitarios","related":"izt-banos"},{"code":"2.2","title":"Abrir los sanitarios reservados con llave para uso exclusivo","page":7,"topic":"Sanitarios"},{"code":"2.3","title":"Instalar y señalizar baños neutros, incluyentes y accesibles","page":7,"topic":"Sanitarios"},{"code":"2.4","title":"Publicar informe financiero del comedor y kiosco y la auditoría de costos unitarios","page":7,"topic":"Alimentación"}]},
@@ -1601,7 +1775,7 @@ const archiveView = document.getElementById('archive-view');
 const recordView = document.getElementById('record-view');
 const methodView = document.getElementById('method-view');
 const evidenceView = document.getElementById('evidence-view');
-const evidenceTitles = new Map([['desconfianza', 'Desconfianza estudiantil'], ['responsabilidades', 'Trabajo y responsabilidades']]);
+const evidenceTitles = new Map([['desconfianza', 'Desconfianza estudiantil'], ['garantias', 'Garantías y participación'], ['responsabilidades', 'Trabajo y responsabilidades']]);
 const mainViews = new Map([
   ['demandas', homeView], ['mapa', mapView], ['cronologia', timelineView],
   ['archivo', archiveView], ['metodo', methodView], ['evidencia', evidenceView]
@@ -2222,6 +2396,23 @@ function renderMeetingMinute(record) {
   return `<section><h2 id="minuta" tabindex="-1">Minuta por minuto</h2><p>Relatoría editorial basada en los subtítulos de la grabación. Las marcas abren el video en cada tramo.</p><ol class="events">${rows}</ol></section>`;
 }
 
+function evidenceHeader(topic) {
+  return `<a class="back-link" href="#archivo">Volver al archivo</a><h1 tabindex="-1">${evidenceTitles.get(topic)}</h1>
+    <nav class="detail-nav" aria-label="Recorridos de las mesas">${[...evidenceTitles].map(([id, title]) => `<a href="#${id}"${id === topic ? ' aria-current="page"' : ''}>${title}</a>`).join('')}</nav>`;
+}
+
+function renderGuarantees() {
+  const fields = [['request', 'Qué pidió el alumnado'], ['response', 'Qué hizo la autoridad'], ['outcome', 'En qué quedó']];
+  evidenceView.innerHTML = `${evidenceHeader('garantias')}
+    <p class="guarantee-intro">Las garantías y la participación ya estaban en el pliego del 28 de octubre. Antes de abrir las mesas se precisó quién debía firmar. Durante la negociación aparecieron procedimientos, comisiones y formas concretas de verificar los acuerdos.</p>
+    <div class="guarantee-cases">${guaranteeCases.map(item => `<article>
+      <p class="meta">${html(item.context)}</p><h2>${html(item.title)}</h2>
+      <p class="guarantee-origin"><strong>Cuándo apareció</strong> · ${html(item.origin)}</p>
+      <dl>${fields.filter(([key]) => item[key]).map(([key, label]) => `<div><dt>${label}</dt><dd>${html(item[key])}</dd></div>`).join('')}</dl>
+      <ul class="guarantee-sources" aria-label="Fuentes">${item.sources.map(source => `<li>${externalLink(source)}</li>`).join('')}</ul>
+    </article>`).join('')}</div>`;
+}
+
 function renderMeetingEvidence(topic, params) {
   const entries = meetingEvidence.filter(item => item.topic === topic);
   const fields = [
@@ -2243,8 +2434,7 @@ function renderMeetingEvidence(topic, params) {
       <p class="meta">${html(item.label)}${item.point ? ` · ${html(item.point)}` : ''}</p><strong>${html(item.title)}</strong><p>${html(item.text)}</p>
       <a href="${html(detailHref(record.id, target, backlink))}">Ir a la ficha</a>${item.source ? ` · ${externalLink(item.source)}` : ''}</div></li>`;
   }).join('');
-  evidenceView.innerHTML = `<a class="back-link" href="#archivo">Volver al archivo</a><h1 tabindex="-1">${evidenceTitles.get(topic)}</h1>
-    <nav class="detail-nav" aria-label="Recorridos de las mesas">${[...evidenceTitles].map(([id, title]) => `<a href="#${id}"${id === topic ? ' aria-current="page"' : ''}>${title}</a>`).join('')}</nav>
+  evidenceView.innerHTML = `${evidenceHeader(topic)}
     <p>${topic === 'desconfianza' ? 'Selección de pasajes de las mesas del 30 de noviembre y del 2 y 5 de diciembre. Las etiquetas distinguen expresiones directas de desconfianza, cuestionamientos al seguimiento institucional y solicitudes de garantías.' : 'Quién adquiere el compromiso, quién ejecuta el trabajo y qué límites se invocaron en la mesa.'}</p>
     <div class="changes-filters" role="group" aria-label="Filtrar pasajes">${controls}</div><p class="meta" role="status">${matches.length} ${matches.length === 1 ? 'pasaje' : 'pasajes'}</p>
     ${rows ? `<ol class="events">${rows}</ol>` : '<p class="empty">No hay pasajes con esos filtros.</p>'}`;
@@ -2424,7 +2614,8 @@ function renderRoute(moveFocus = false) {
   } else if (view === homeView) {
     revealClue(clue);
   } else if (view === evidenceView) {
-    renderMeetingEvidence(path, new URLSearchParams(location.hash.split('?')[1]));
+    if (path === 'garantias') renderGuarantees();
+    else renderMeetingEvidence(path, new URLSearchParams(location.hash.split('?')[1]));
   } else if (view === mapView) {
     renderDemandMap(mapBranch, mapGroup, mapQuery);
   } else if (view === timelineView) {
